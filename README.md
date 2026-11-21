@@ -18,9 +18,10 @@
 ```bash
 git clone https://github.com/keducks7/diffusion-dynamics-lab.git
 cd diffusion-dynamics-lab
+python3 scripts/install_env.py lladav
 ```
 
-需要复现同一次运行时，请检出该次记录的 Git commit，并在运行日志中记录 `git rev-parse HEAD`。模型、数据、轨迹、结果和集群配置单独准备。各类实验的依赖、路径与迁移示例见[跨机器迁移](docs/MIGRATION.md)。
+需要复现同一次运行时，请检出该次记录的 Git commit，并在运行日志中记录 `git rev-parse HEAD`。模型、数据、轨迹、结果和集群配置单独准备。安装其他环境和迁移实验输入见[跨机器迁移](docs/MIGRATION.md)。
 
 源码目录保留脚本依赖的相对结构。日常修改可以通过 Git 同步，运行输出建议放在仓库之外。历史目录名标识实验来源，目录本身可检出到新机器。
 

@@ -2,17 +2,37 @@
 
 ## 1. 检出代码与准备运行时
 
-检出 Git commit 后，用独立环境安装实验依赖。已验证的 LLaDA-V 主环境为 Python 3.10.12、PyTorch 2.4.1+cu121、Transformers 4.39.3。LLaDA2.1-mini 实验使用 PyTorch 2.8+cu128 与 Transformers 5.0 系列，使用独立环境。CUDA wheel 根据实际驱动选择。LLaDA-V 历史环境清单位于 [lladav_requirements.txt](../experiments/p4/host22642/lladav_requirements.txt)。该清单用于核对，机器相关的包必须按目标环境安装。框架实验使用 lmms-eval v0.3.3 源码及其数据插件。
+安装脚本需要可用的 Python 3.10（含 venv 和 ensurepip）。如已安装在自定义位置，用 `--python /path/to/python3.10` 指定。进入仓库后执行对应命令。
 
 ```bash
-cd diffusion-dynamics-lab
-export DIFFUSION_LAB_CODE="$PWD"
-export DIFFUSION_LAB_LLADAV_TRAIN="$PWD/runtime/lladav/train"
-export DIFFUSION_LAB_EVAL="$PWD/eval"
-export PYTHONPATH="$DIFFUSION_LAB_LLADAV_TRAIN:$DIFFUSION_LAB_EVAL${PYTHONPATH:+:$PYTHONPATH}"
-python experiments/cotapp500/paper_driver.py --help
-python experiments/visual_prefix_20261117/run.py --help
+python3 scripts/install_env.py lladav
+python3 scripts/install_env.py visual
+python3 scripts/install_env.py mini21
+python3 scripts/install_env.py mini20
+# 一次安装以上四套
+python3 scripts/install_env.py all
 ```
+
+| 参数 | 用途 | 虚拟环境 | PyTorch / Transformers |
+| --- | --- | --- | --- |
+| `lladav` | CoTA/CoTA++、P2、P4、P5-V、E1–E4 | `.envs/lladav` | 2.4.1 / 4.39.3 |
+| `visual` | ScienceQA、LLaVA-Bench、MathVista | `.envs/visual_prefix` | 2.4.1 / 4.39.3 + lmms-eval |
+| `mini21` | LLaDA2.1-mini、P3、P5-L | `.envs/mini21` | 2.8.0 / 5.0.0 |
+| `mini20` | LLaDA2.0-mini 对照 | `.envs/mini20` | 2.8.0 / 4.57.1 |
+
+在配有 NVIDIA 驱动的 Linux x86_64 上，脚本默认选取 LLaDA-V 的 cu121 或 Mini 的 cu128 wheel。容器内看不到 `nvidia-smi` 时可显式传 `--device cuda`。使用 `--device cpu` 可在 Linux x86_64 或 Apple Silicon 上安装 CPU 检查环境，实际 GPU 推理仍需可用 GPU 和合适的驱动。用 `--dry-run` 预览选择，用 `--env-root` 改安装位置。包源可通过 `--pypi-index` 或 `PIP_INDEX_URL` 设置。
+
+脚本仅使用独立虚拟环境，重复执行可续装同一环境；同名的其他环境要求换一个 `--env-root`。视觉环境需要 Git，按固定的 [lmms-eval v0.3.3 源码提交](https://github.com/EvolvingLMMs-Lab/lmms-eval/commit/514082ea326d903f7dfed9ec04bdbc70b7018015) 安装实验所需的适配器依赖。安装完检查依赖和主要导入，并写入虚拟环境中的 `install.json` 及 `pip-freeze.txt`。历史 LLaDA-V 包版本可参考 [lladav_requirements.txt](../experiments/p4/host22642/lladav_requirements.txt)。CUDA wheel 的版本对应取自 [PyTorch 历史版本说明](https://pytorch.org/get-started/previous-versions/)。
+
+使用对应虚拟环境的解释器执行命令。LLaDA-V 推理源码和通用评测目录由安装器加入导入路径。
+
+```bash
+export DIFFUSION_LAB_LLADAV_TRAIN="$PWD/runtime/lladav/train"
+.envs/lladav/bin/python experiments/cotapp500/paper_driver.py --help
+.envs/visual_prefix/bin/python experiments/visual_prefix_20261117/run.py --help
+```
+
+模型权重、数据和历史状态按下面各实验的说明另行准备。
 
 视觉实验使用这些权重 revision：
 
@@ -31,7 +51,7 @@ LLaDA-V 的 `--model` 路径指向目标机器上可加载的模型视图。把�
 `paper_driver.py` 接收 `--images`、`--model`、`--train-root` 和 `--out`。COCO 清单含 `src` 图片目录、`files` 固定文件顺序及 `seed`。精确复现从历史实验记录迁移同一张清单和图像并核对 SHA。另一份随机清单会改变固定样本。
 
 ```bash
-python experiments/cotapp500/paper_driver.py \
+.envs/lladav/bin/python experiments/cotapp500/paper_driver.py \
   --model "$MODEL_VIEW" --train-root "$DIFFUSION_LAB_LLADAV_TRAIN" \
   --images "$COCO_IMAGE_LIST" --length 128 --steps 128 --block 128 \
   --mode baseline --out "$RUN_ROOT/vanilla_L128"
@@ -44,7 +64,7 @@ CoTA、CoTA++ 参数及单次生成的 Token/NFE 记录见 [正式 worker](../ex
 使用 [prepare_dataset.py](../experiments/visual_prefix_20261117/prepare_dataset.py) 冻结数据，再用 `run.py` 执行一个条件。
 
 ```bash
-python experiments/visual_prefix_20261117/run.py \
+.envs/visual_prefix/bin/python experiments/visual_prefix_20261117/run.py \
   --task scienceqa --condition block32_prefix --visibility prefix_current \
   --train-root "$DIFFUSION_LAB_LLADAV_TRAIN" --model "$MODEL_VIEW" \
   --dataset "$FROZEN_SCIENCEQA" --out "$RUN_ROOT/scienceqa_block32_prefix"
