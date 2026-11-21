@@ -1,0 +1,21 @@
+{
+  "gpu_index": 3,
+  "gpu_uuid": "GPU-1bc078dd-2396-2204-c831-dfc0152bcc0a",
+  "checkpoint": "/root/zhj/repo/models/inclusionAI/LLaDA2.1-mini",
+  "schema_version": 1,
+  "model": "llada21",
+  "n_samples": 128,
+  "seed": 0,
+  "thresholds": [
+    0.7,
+    0.95
+  ],
+  "samples": "data/our_study/mini_multitask/samples.jsonl",
+  "samples_sha256": "151ea0d3c78eb409ce8fad33aa207d0bdd920e6bb6df7af7327d3e0a1bf2e347",
+  "gen_length": 128,
+  "block_length": 32,
+  "temperature": 0.0,
+  "editing_threshold": 0.5,
+  "max_post_steps": 16,
+  "cache": false
+}

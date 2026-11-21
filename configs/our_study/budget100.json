@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "gpu_index": 0,
+  "gpu_uuid": "GPU-fdf44837-ff91-0b52-3764-9ec03df03503",
+  "seed": 0,
+  "steps": [32, 64, 128],
+  "mini_thresholds": [0.7, 0.9, 0.95],
+  "fixed_generation": {
+    "gen_length": 128,
+    "block_length": 32,
+    "seed": 0,
+    "temperature": 0.0,
+    "cfg_scale": 0.0,
+    "remasking": "low_confidence"
+  },
+  "models": {
+    "llada": {"checkpoint": "/root/zhj/cloud/models/LLaDA-8B-Instruct", "python": "/root/miniconda3/envs/lkd/bin/python"},
+    "llada_moe": {"checkpoint": "/root/lkd/models/LLaDA-MoE-7B-A1B-Instruct", "python": "/root/miniconda3/envs/lkd/bin/python"},
+    "llada21": {"checkpoint": "/root/zhj/repo/models/inclusionAI/LLaDA2.1-mini", "python": ".envs/text_llada21/bin/python", "editing_threshold": 0.5, "max_post_steps": 16},
+    "llada_v": {"checkpoint": "/root/lkd/models/LLaDA-V", "python": ".envs/p1_llada_v/bin/python"},
+    "lavida_llada": {"checkpoint": "/root/lkd/models/LaViDa", "python": ".envs/p1_lavida/bin/python"}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "experiment": "mathvista_block_prefix_20261117",
+  "model": "GSAI-ML/LLaDA-V",
+  "model_revision": "a10ba1790083e10e07cfcab6e7be93e1823f5792",
+  "vision_revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+  "dataset": "AI4Math/MathVista",
+  "split": "testmini",
+  "expected_samples": 1000,
+  "length": 256,
+  "steps": 256,
+  "temperature": 0,
+  "seed": 0,
+  "batch_size": 1,
+  "commits_per_forward": 1,
+  "visibility": "prefix_current",
+  "refresh_interval": 0,
+  "conditions": [
+    {"name": "full_nocache", "block": 256, "cache": false},
+    {"name": "full_prefix", "block": 256, "cache": true},
+    {"name": "block32_nocache", "block": 32, "cache": false},
+    {"name": "block32_prefix", "block": 32, "cache": true}
+  ],
+  "extra_gpu_validation_forwards": 0,
+  "dual_cache": false,
+  "accuracy": "Official lmms-eval MathVista extraction, normalization and exact match; deferred until configured. Never replace unresolved official extraction with zero or silently report a proxy.",
+  "limits": "Primary attention scope is a user-requested adaptation of PrefixCache: future blocks are absent. It is not the repository's stock full-suffix Fast-dLLM. Caching remains approximate within a bidirectional block. A block comparison also changes visible context length. No claim of equal FLOPs from equal NFE."
+}

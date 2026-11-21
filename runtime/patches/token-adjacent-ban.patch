@@ -1,0 +1,20 @@
+--- a/llava/model/language_model/modeling_llada.py
++++ b/llava/model/language_model/modeling_llada.py
+@@ -1580,6 +1580,17 @@
+                     for token_id in [126081, 126080, 126346, 126347]:
+                         logits[:, :, token_id] = torch.where(mask_index, -float('inf'), logits[:, :, token_id])
+ 
++                    # COTAPP500 opt-in strong control, single-position commits only.
++                    if bool(kwargs.get('strict_adjacent_ban', False)):
++                        assert steps == gen_length == block_length, 'Adjacent control requires one commit per step'
++                        from adjacent_constraint import bans as _adjacent_bans
++                        _adj_g0 = int(inputs_embeds.shape[1])
++                        _adj_seq = x[0, _adj_g0:_adj_g0 + gen_length].tolist()
++                        _adj_excluded = {126348, 126081, 126080, 126346, 126347}
++                        for _adj_p, _adj_ids in _adjacent_bans(_adj_seq, mask_id, _adj_excluded).items():
++                            if _adj_ids:
++                                logits[0, _adj_g0 + _adj_p, list(_adj_ids)] = -float('inf')
++
+                     # === EXP3-PATCH (a): n-gram penalty baseline (opt-in, ngram > 0) ==============
+                     # A masked position may not take a token that completes an n-gram already present in
+                     # the committed response: for every n-window through the position whose other n-1

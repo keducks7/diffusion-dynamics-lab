@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gpu_index": 1,
+  "gpu_uuid": "GPU-b9e1e796-9b01-96e4-ec11-9018c28e9420",
+  "seed": 0,
+  "mini_lengths": [
+    256,
+    512
+  ],
+  "moe_profiles": [
+    "official_system",
+    "no_system"
+  ],
+  "mini_samples": "data/our_study/validity_study/mini64.jsonl",
+  "moe_samples": "data/our_study/validity_study/moe32.jsonl",
+  "mini_samples_sha256": "a1875f74a08fd961e1673e1459754bff242270e66c1caa9a5a328495d5fe3861",
+  "moe_samples_sha256": "edce7bb5f178ebcb2fff157c9f6afb10f6e9f5a5517d8ec00f21f928eec1529f",
+  "mini_checkpoint": "/root/zhj/repo/models/inclusionAI/LLaDA2.1-mini",
+  "moe_checkpoint": "/root/lkd/models/LLaDA-MoE-7B-A1B-Instruct"
+}

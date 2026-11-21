@@ -1,0 +1,40 @@
+--- a/llava/model/language_model/modeling_llada.py
++++ b/llava/model/language_model/modeling_llada.py
+@@ -1580,6 +1580,17 @@
+                     for token_id in [126081, 126080, 126346, 126347]:
+                         logits[:, :, token_id] = torch.where(mask_index, -float('inf'), logits[:, :, token_id])
+ 
++                    # COTAPP500 opt-in strong control, single-position commits only.
++                    if bool(kwargs.get('strict_adjacent_ban', False)):
++                        assert steps == gen_length == block_length, 'Adjacent control requires one commit per step'
++                        from adjacent_constraint import bans as _adjacent_bans
++                        _adj_g0 = int(inputs_embeds.shape[1])
++                        _adj_seq = x[0, _adj_g0:_adj_g0 + gen_length].tolist()
++                        _adj_excluded = {126348, 126081, 126080, 126346, 126347}
++                        for _adj_p, _adj_ids in _adjacent_bans(_adj_seq, mask_id, _adj_excluded).items():
++                            if _adj_ids:
++                                logits[0, _adj_g0 + _adj_p, list(_adj_ids)] = -float('inf')
++
+                     # === EXP3-PATCH (a): n-gram penalty baseline (opt-in, ngram > 0) ==============
+                     # A masked position may not take a token that completes an n-gram already present in
+                     # the committed response: for every n-window through the position whose other n-1
+@@ -1710,6 +1721,19 @@
+                         _, select_index = torch.topk(confidence[j], k=num_transfer_tokens[j, i])
+                         transfer_index[j, select_index] = True
+                     
++                    # New isolated lexical constraint; no extra model Forward.
++                    _word_rule = kwargs.get('word_constraint')
++                    if _word_rule is not None:
++                        assert steps == gen_length == block_length and temperature == 0
++                        _wg0 = int(inputs_embeds.shape[1])
++                        _wp = transfer_index[0, _wg0:_wg0+gen_length].nonzero(as_tuple=False).view(-1).tolist()
++                        assert len(_wp) <= 1
++                        for _pos in _wp:
++                            _abs = _wg0 + _pos
++                            _val = _word_rule.choose(x[0, _wg0:_wg0+gen_length].tolist(), _pos, int(x0[0, _abs]), logits[0, _abs])
++                            x0[0, _abs] = _val
++                            x0_embeds[0, _abs] = self.model.embed_tokens(x0[0, _abs])
++
+                     # Update embeddings and token IDs
+                     x_embeds[transfer_index] = x0_embeds[transfer_index]
+                     x[transfer_index] = x0[transfer_index]

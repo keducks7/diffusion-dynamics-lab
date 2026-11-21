@@ -1,0 +1,29 @@
+{
+  "experiment": "visual_block_prefix_20261117",
+  "model": "GSAI-ML/LLaDA-V",
+  "model_revision": "a10ba1790083e10e07cfcab6e7be93e1823f5792",
+  "vision_revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f",
+  "tasks": {
+    "scienceqa": {"dataset": "lmms-lab/ScienceQA", "config": "ScienceQA-FULL", "split": "test", "selection": "image-present only; random seed0 sample500, then source-index order", "expected_samples": 500, "length": 256, "steps": 256, "evaluation": "Save standard option and full response; evaluate later"},
+    "llavabench": {"dataset": "liuhaotian/llava-bench-in-the-wild", "selection": "all60 questions, all3 official categories, source order", "expected_samples": 60, "expected_images": 24, "length": 512, "steps": 512, "evaluation": "Save official reference answers and image context for later AI assessment; no judge API calls now"}
+  },
+  "temperature": 0,
+  "seed": 0,
+  "batch_size": 1,
+  "commits_per_forward": 1,
+  "visibility": "prefix_current",
+  "refresh_interval": 32,
+  "conditions": [
+    {"name": "full_nocache", "block": "full", "cache": false},
+    {"name": "full_prefix", "block": "full", "cache": true},
+    {"name": "block32_nocache", "block": 32, "cache": false},
+    {"name": "block32_prefix", "block": 32, "cache": true}
+  ],
+  "formal_conditions": 8,
+  "formal_responses": 2240,
+  "extra_gpu_validation_forwards": 0,
+  "dual_cache": false,
+  "correctness_scoring": "deferred",
+  "judge_api_calls": 0,
+  "limits": "The primary prefix/current-block visibility is an adaptation, not stock full-suffix Fast-dLLM. Block comparisons change both decoding order and visible context. LLaVA-Bench has60 questions on24 images; categories and same-image questions are not independent samples. Natural early EOS is preserved."
+}
