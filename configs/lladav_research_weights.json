@@ -1,0 +1,134 @@
+{
+  "revisions": {
+    "LLaDA-V": "a10ba1790083e10e07cfcab6e7be93e1823f5792",
+    "siglip2-so400m-patch14-384": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f"
+  },
+  "files": [
+    {
+      "model": "LLaDA-V",
+      "name": ".gitattributes",
+      "size": 414,
+      "sha256": "df0232de5155d6872ac344483c70bead14ba71be84fba7578b72d42fb4d38999"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "README.md",
+      "size": 995,
+      "sha256": "002e63928c19be44f7ba4df520487077db2b497f5d3201d612fa5c51d8842c9d"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "config.json",
+      "size": 3244,
+      "sha256": "59129d3bfcab49329cc7a9a31918ce6d95239df27ff4f8352569d3dfebd716c0"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "configuration_llada.py",
+      "size": 8677,
+      "sha256": "ad0c67a14bfda2e3a4b24977ef94885a9937e605ae10fceb786a3a519e8b49b1"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "generation_config.json",
+      "size": 121,
+      "sha256": "4e73826d243510ef9c8e67822e270886e6d8b8b12343d5ba4cd38d8dba27ea10"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model-00001-of-00006.safetensors",
+      "size": 2914177752,
+      "sha256": "2d9deac38b7e41fc83ab992b3b7b39ff5fcab7095a87baaaa97da8fa18ba0ef3"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model-00002-of-00006.safetensors",
+      "size": 2986466136,
+      "sha256": "609614520dec1b5f246893d141dff5d374ea9f31b260d468b32d7e7ede2da4c5"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model-00003-of-00006.safetensors",
+      "size": 2986466184,
+      "sha256": "ab3c872d96b7e82a39e81647bdaafe45bc8562743d533f7c5266e708136166af"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model-00004-of-00006.safetensors",
+      "size": 2952895256,
+      "sha256": "15f1a7e702eb72cc690aee8f07b0e6192c48089be01a9ad7070ec5ab1ab19150"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model-00005-of-00006.safetensors",
+      "size": 2952911864,
+      "sha256": "c10a320c9d43ce5c5442f3ee57e0fd960f2771b972ae38d5680fdcfaf699bb55"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model-00006-of-00006.safetensors",
+      "size": 2074972488,
+      "sha256": "c8c9b31295f31e692131b150b170b1c87b557556b2037d71c32ab55cb435b831"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "model.safetensors.index.json",
+      "size": 77030,
+      "sha256": "237b7a204006d2250e723448ce0a051736d2cb15672d8640a2cb9d044f053138"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "special_tokens_map.json",
+      "size": 767,
+      "sha256": "d5f112ee8fc18922b8c3146844d436932b04de1573c3e9e45a346dcd67721c85"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "tokenizer.json",
+      "size": 6098988,
+      "sha256": "071eb20fe7bd601550b1b7838ff696d6c93b88f51257f753303d3df23163c381"
+    },
+    {
+      "model": "LLaDA-V",
+      "name": "tokenizer_config.json",
+      "size": 51713,
+      "sha256": "b6776de2e147391386ccc761141c8e95dec46c1f37a79c555b6537eb93e339c4"
+    },
+    {
+      "model": "siglip2-so400m-patch14-384",
+      "name": "config.json",
+      "size": 559,
+      "sha256": "73477b47ae9a395f008f993ebd8fb5c16ce0b5e8419ffdf2f5b2183b260f9cff"
+    },
+    {
+      "model": "siglip2-so400m-patch14-384",
+      "name": "model.safetensors",
+      "size": 4544143072,
+      "sha256": "9f4f4a49f908ef0c979bce8ff5a5c0e88882dc6c5dc4304387cbbd152558e2c2"
+    },
+    {
+      "model": "siglip2-so400m-patch14-384",
+      "name": "preprocessor_config.json",
+      "size": 394,
+      "sha256": "fb2817d3523ca3b666c859f15320c7138416bc38ffc515e2963f78c868c51c90"
+    },
+    {
+      "model": "siglip2-so400m-patch14-384",
+      "name": "special_tokens_map.json",
+      "size": 636,
+      "sha256": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351"
+    },
+    {
+      "model": "siglip2-so400m-patch14-384",
+      "name": "tokenizer.json",
+      "size": 34363039,
+      "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322"
+    },
+    {
+      "model": "siglip2-so400m-patch14-384",
+      "name": "tokenizer_config.json",
+      "size": 47164,
+      "sha256": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8"
+    }
+  ]
+}

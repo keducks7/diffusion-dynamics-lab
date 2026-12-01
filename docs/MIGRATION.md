@@ -88,3 +88,18 @@ CoTA、CoTA++ 参数及单次生成的 Token/NFE 记录见 [正式 worker](../ex
 python -m unittest discover -s experiments/p4 -p 'test_analyze_editing.py'
 python -m unittest discover -s experiments/p5l -p 'test_content_spans.py'
 ```
+
+## 4. 复用已有机器的 LLaDA-V 环境
+
+已装好 Python 3.10、PyTorch 和模型时，可以仅验证并创建独立模型视图。将仓库检出到工作根下，再执行：
+
+```bash
+root=/root/likeda
+python3 scripts/prepare_research_host.py \
+  --root "$root" --output "$root/research_profile" \
+  --python "$root/.envs/lladav/bin/python" \
+  --language-model "$root/Models/LLaDA-V" \
+  --vision-model "$root/Models/siglip2-so400m-patch14-384"
+```
+
+如果依赖分开放置，加上 `--packages /path/to/packages`，依赖目录也要位于工作根下。若环境尚未安装，从第一节的 `install_env.py lladav` 开始。模型文件应来自固定 revision，可通过镜像下载后以仓库权重清单校验。准备脚本逐文件核对 SHA256，模型视图链接已有权重，仅在新目录生成本机视觉塔配置。成功后生成 `cpu_ready.json` 和 `python_lladav.sh`。CPU 检查涵盖 Python、PyTorch、Transformers、Tokenizer、LLaDA-V 推理源码以及 PR0/PR1 的主要复用模块。GPU 的真实轨迹等价性需要按对应实验协议检查。

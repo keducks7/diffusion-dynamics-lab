@@ -18,5 +18,70 @@
     "archived_sha256": "966e777c57e0662922e3d99c26c81dcc9d1bf6255903343c726f8932720ac26c",
     "publication_sha256": "a873cc3f13dcece1a83d7483b7cd76df4692cd548d7db076fffe407075716a61",
     "change": "Removed fixed host identifier from launch metadata or configured SSH destination through environment"
+  },
+  "E5-A-block/worker.py": {
+    "archived_sha256": "51283adfadc8954a180a6c1bb8b1d4694ee3d0997498bdc908b7270e0b3f0bac",
+    "publication_sha256": "6d9b18210489e747206a81b9077e50a9319ba80167bd6b68abf707d785a4c636",
+    "change": "Portable configuration or shared imports. Experiment rules unchanged."
+  },
+  "E5-A-block-full-suffix/worker.py": {
+    "archived_sha256": "84dcdab3c555c28468bc60b1fff7376a334a5e6c1596ecfcb7867467cc23b545",
+    "publication_sha256": "357c6f203ec73ad154dad3f6af06e7ff65cd578ef9e0c44ab78f3374e0dc1b89",
+    "change": "Portable configuration or shared imports. Experiment rules unchanged."
+  },
+  "PR1/collect_hidden.py": {
+    "archived_sha256": "94101d11ce5c04e6b2c821f0fd090684e1292ebb051be80a1afc502376e5f0ff",
+    "publication_sha256": "e1415f7dbe37cf49dba53fcee969a411111a6ba0931f46931778c2274acfa659",
+    "change": "Portable configuration or shared imports. Experiment rules unchanged."
+  },
+  "shared/block_worker.py": {
+    "archived_sha256": "84dcdab3c555c28468bc60b1fff7376a334a5e6c1596ecfcb7867467cc23b545",
+    "publication_sha256": "357c6f203ec73ad154dad3f6af06e7ff65cd578ef9e0c44ab78f3374e0dc1b89",
+    "change": "Portable configuration or shared imports. Experiment rules unchanged."
+  },
+  "shared/legacy.py": {
+    "archived_sha256": "147cb93ad13f316bf63289b8f3553985997f63358098537dababaffce6e448c8",
+    "publication_sha256": "ee86e593f3eddfda505c6e8a11cee0dab9c460a80ea927033f14770f7e6ffb4b",
+    "change": "Portable configuration or shared imports. Experiment rules unchanged."
+  },
+  "E14/report.py": {
+    "archived_sha256": "66e2d012fe85a74773879b58d420ba96f54f406e2ea5b653bec966edf6b6adad",
+    "publication_sha256": "780753d1e19efd9cef3b3e005e0b544e79c76ad8d99539d129dbe29acd894acc",
+    "change": "Source formatting only."
+  },
+  "L0/analyze_l0.py": {
+    "archived_sha256": "9f8b136a4ed02122dd37d304aef814b2ee75f78865a0221d6ea2e34c62bc9585",
+    "publication_sha256": "00e30daf5734ae0db9e8b6055e24517eef6c5d93d54f89b1ee708700ee89380b",
+    "change": "Source formatting only."
+  },
+  "L0/report_l0.py": {
+    "archived_sha256": "231fa31a9cfdbdecb8d8f2d974956461e41030316c0d00aa77e54f2691ec9c84",
+    "publication_sha256": "8bc066ecb03a058b76799f81e1e50bc702edb3e9198b68e5575a1d2adc0ec119",
+    "change": "Source formatting only."
+  },
+  "ST0/analyze_st0.py": {
+    "archived_sha256": "a9c8ff63c20f4a554dafa356c47b6fb719412d90ba3c302a7efe2b2d52ef24a2",
+    "publication_sha256": "8cbce8e28683469091c36b4b8777fa8a1a92751d7c4e9545c4796459912f66c4",
+    "change": "Source formatting only."
+  },
+  "ST0/freeze_selection.py": {
+    "archived_sha256": "beb4dc25d103fdef04b73e4f58d9c37e20bb6df4e5dc047fef2df39f2e551175",
+    "publication_sha256": "2d1bdf23339f80846017dd73c41093123bf9de99c6c1d84d280f965756aa1942",
+    "change": "Source formatting only."
+  },
+  "ST0/report_st0.py": {
+    "archived_sha256": "6af1b9d1734eaefc5b8b58e5d372770812ac0348e8535d7ef10b1b4cff0096f4",
+    "publication_sha256": "a96ee076475ef73c1bf3f372d3c651d09131d4dbe490c9b3490b78e2aa18d6df",
+    "change": "Source formatting only."
+  },
+  "ST0/worker.py": {
+    "archived_sha256": "0bad6527c4d4ff87b93d1f621e9bfafc589c3ad4b608b7a5ff9f85834e5158a1",
+    "publication_sha256": "1366267b228c46a770e012a1949e9f66611cbcece6728cb1378bb6f984d930b4",
+    "change": "Source formatting only."
+  },
+  "ST0/worker_offload.py": {
+    "archived_sha256": "bd2436f06b84a66ced3f3e4544128c49cf047a44cee6ed4c90267bcdc47a4577",
+    "publication_sha256": "3073d64ab9a92f010ee25ce0b7f3afa658af8735767bceebff397f5a707fc5c4",
+    "change": "Source formatting only."
   }
 }

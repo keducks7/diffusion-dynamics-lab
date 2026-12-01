@@ -9,7 +9,9 @@
 | 论文复现与强基线 | [CoTA/CoTA++ 固定 COCO 面板](experiments/cotapp500)，[相邻词限制](experiments/word_adjacent_20261116)，[L128 正式运行](experiments/server22372/reproduce128_direct)，[L512 正式运行](experiments/server22372/reproduce512/direct) |
 | 分块与 Prefix KV | [ScienceQA / LLaVA-Bench](experiments/visual_prefix_20261117)，[后缀可见对照](experiments/visual_suffix_20261119)，[MathVista 原型](experiments/mathvista_prefix_20261117) |
 | 生成轨迹与重复指标 | [LLaDA-V P2 / LLaDA2.1 P3](experiments/p2p3)，[跨块观察和文本指标 P4](experiments/p4)，[通用评测](eval) |
-| 固定状态修复 | [视觉修复 P5-V](experiments/p5v)，[文本编辑 P5-L](experiments/p5l)，[E1–E4 跨副本与 Remasking](experiments/postcommit_remask_20261118) |
+| 固定状态修复 | [视觉修复 P5-V](experiments/p5v)，[文本编辑 P5-L](experiments/p5l)，[E1–E14 跨副本、长度与 Remasking](experiments/postcommit_remask_20261118) |
+| 语义容量与完成时序 | [L0](experiments/postcommit_remask_20261118/L0)，[ST0](experiments/postcommit_remask_20261118/ST0) |
+| 重复形成前的内部状态 | [PR0](experiments/postcommit_remask_20261118/PR0)，[PR1](experiments/postcommit_remask_20261118/PR1)，[代码入口与输入](experiments/postcommit_remask_20261118/README.md) |
 | 文本模型与对照 | [文本复现实验与预算对照](experiments/our_study)，[文本模型适配器](text_models)，[配置](configs/our_study) |
 | 共用模型代码 | [LLaDA-V 推理运行时](runtime/lladav/train)，[两种相邻重复约束的补丁](runtime/patches) |
 
