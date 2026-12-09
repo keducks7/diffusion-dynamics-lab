@@ -12,6 +12,8 @@
 | 固定状态修复 | [视觉修复 P5-V](experiments/p5v)，[文本编辑 P5-L](experiments/p5l)，[E1–E14 跨副本、长度与 Remasking](experiments/postcommit_remask_20261118) |
 | 语义容量与完成时序 | [L0](experiments/postcommit_remask_20261118/L0)，[ST0](experiments/postcommit_remask_20261118/ST0) |
 | 重复形成前的内部状态 | [PR0](experiments/postcommit_remask_20261118/PR0)，[PR1](experiments/postcommit_remask_20261118/PR1)，[代码入口与输入](experiments/postcommit_remask_20261118/README.md) |
+| 提交、重复迁移与视觉条件 | [PR2–PR9-M 的工作器与分析](experiments/postcommit_remask_20261118/README.md#pr2pr9-m) |
+| 生成与语义完成边界 | [BC0 代码与复用输入](experiments/postcommit_remask_20261118/README.md#bc0)，[后续观察基线](experiments/postcommit_remask_20261118/BC0/bc0_followup_baselines.md) |
 | 文本模型与对照 | [文本复现实验与预算对照](experiments/our_study)，[文本模型适配器](text_models)，[配置](configs/our_study) |
 | 共用模型代码 | [LLaDA-V 推理运行时](runtime/lladav/train)，[两种相邻重复约束的补丁](runtime/patches) |
 

@@ -1,0 +1,9 @@
+{
+  "panel": "All 24 E8 images, L128/S32 plus L256/S32 and L256/S64; unique image/config/version. PR7 Top1 and PR9 fixed-state/quality audit as separate corroboration, no pooled rows.",
+  "boundary": "Earliest closed sentence boundary preserving all archived supported proposition IDs from this output, with at least 16 re-encoded suffix tokens and at least two repeated supported suffix mentions. Repeat mentions must outnumber uncertain/unsupported plus unresolved suffix units. Prefix must retain at least one reviewed supported proposition. This is a conservative oracle screen, pending case quality.",
+  "closed_sentence": "Existing E8 four-word closed sentence segmentation. Punctuation-only repeats directly attached to terminator may be included. Ellipsis excluded.",
+  "controls": "Native short L128, exact length-matched L256 prefix using archived native IDs at L128 returned length, and identity of exact-length same-text oracle prefix. Straddling annotations MISSING. Across independently reviewed texts compare shared F IDs only.",
+  "time": "Report first prefix fully written from actual trace; EOT probability at same next position when masked at prefix-ready, two forwards before, two after and final; all archived rows at this position retained. No conversion of already-committed Tokens to logits observations.",
+  "oracle_states": "Annotate quality without using probability evidence; avoid treating retrospective prefix-ready time as online detectability or savings.",
+  "gpu": "Prioritize archive. If live run needed, single state smoke then frozen panel; require >=32000 MiB free for 60 seconds and stop own run below 4096 MiB. No change to historical results."
+}

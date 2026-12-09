@@ -1,0 +1,10 @@
+{
+  "unit": "Independently checkable subject-relation-object or attribute. Repeated mentions require the same proposition and same polarity, count after the first mention. Spatial relation, action, quantity, negation and attribute are separate when meaningful.",
+  "denominator": "All positively confirmed correct proposition mentions in the whole caption. Assistant enumerates propositions from original caption and image; clear duplicates count once per mention, simple coreference and generic valence do not count. Missing full review stays MISSING.",
+  "numerator": "Mentions of a previously described correct proposition with identical or synonymous content (A/B).",
+  "incorrect": "F repeated incorrect propositions kept separate; first occurrence counted in unique errors only.",
+  "nonpropositions": "E necessary ordinary coreference and G unparseable fragment/lexical loop kept separate. Ambiguous claims U not in denominator.",
+  "coverage": "Only pre-frozen Core and Detail IDs in correct-fact coverage denominator. Non-inventory verifiable proposition recorded as X. Fact gain/loss compares stable IDs within an image. Historical case switches grade only where full review done.",
+  "method_labels": "Hide conditions in review package; one assistant reviewer with prior exposure to historical outputs, not independent human blinded evaluation.",
+  "no_future_leakage": "No generated results used to define frozen image fact inventories or regional targets."
+}
