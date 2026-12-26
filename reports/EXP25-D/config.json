@@ -1,0 +1,27 @@
+{
+  "experiment": "EXP25-D",
+  "L": 256,
+  "B": 32,
+  "S_ceiling": 256,
+  "temperature": 0,
+  "model": "pinned LLaDA-V and SigLIP2, EXP24",
+  "prompt_and_EOT": "native unchanged",
+  "gpu_forward": 0,
+  "thresholds": [
+    0.9,
+    0.8
+  ],
+  "rule_parameters": {
+    "consecutive": [
+      2,
+      4
+    ],
+    "confidence": 0.8,
+    "joint": [
+      2,
+      0.7,
+      0.9
+    ]
+  },
+  "semantics": "four targeted qualitative inspections; no population estimate"
+}

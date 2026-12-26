@@ -1,0 +1,8 @@
+{
+  "samples": "EXP15 development images 261757, 386912, 405444; immutable EXP12 original state",
+  "A": "Reuse image-only EXP15 A and targeted EXP12 Oracle D. One deterministic entity question and one coverage question per image; both questions run on real and same-geometry blank. Historical Oracle 32-token budget is separated from new L256 threshold runs.",
+  "B": "One-sentence raw output audited before direct text replacement. Text-only uses same-geometry blank. QA excerpt must be a contiguous part of a qualified original answer, never a human-supplied substitute. C lacks an arm when acquisition yields no qualified real-image answer. Oracle F uses independently checked archived exact-grid human sentence and costs zero new Forward.",
+  "C": "Only admit a case after B produces a reviewed appropriate model replacement. F alone supplies feasibility evidence, not model generation success. Offline prefix/suffix infilling and same-active-block reconstruction remain distinct. Explicit anchors need a distinct forced-position mask and negative control.",
+  "stop": "No larger panel or EXP16-D without positive local binding evidence.",
+  "B_secondary": "Record first closed sentence separately after removing a single exact reply heading. This extraction control never picks later answers and cannot count as raw prompt compliance. A reviewed correct extraction may enter offline-binding diagnostics with explicit provenance."
+}

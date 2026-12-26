@@ -1,0 +1,6 @@
+# Install in an existing CPU analysis environment, not in the pinned GPU profile.
+numpy
+scikit-learn
+matplotlib
+Pillow
+tokenizers

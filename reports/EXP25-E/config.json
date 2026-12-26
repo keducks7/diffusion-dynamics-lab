@@ -1,0 +1,16 @@
+{
+  "experiment": "EXP25-E",
+  "L": 256,
+  "B": 32,
+  "S_ceiling": 256,
+  "temperature": 0,
+  "model": "pinned LLaDA-V and SigLIP2, EXP24",
+  "prompt_and_EOT": "native unchanged",
+  "gpu_forward": 0,
+  "sources": [
+    "EXP13-A2",
+    "EXP13-A3",
+    "EXP14-P4"
+  ],
+  "unit": "position x branch; separately count images"
+}

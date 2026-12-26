@@ -2,6 +2,8 @@
 
 研究扩散语言与视觉语言模型的重复生成、分块与缓存，以及生成后和中间状态的重复修复。此仓库用于版本管理和跨服务器迁移实验代码。
 
+最新的 EXP4–EXP36 与 VEGR 系列见[源码索引和迁移步骤](reports/README.md)。复核 EXP36 时可直接使用保留的逐轮轨迹。
+
 ## 按实验类型查找
 
 | 类型 | 实验与代码入口 |
@@ -14,6 +16,8 @@
 | 重复形成前的内部状态 | [PR0](experiments/postcommit_remask_20261118/PR0)，[PR1](experiments/postcommit_remask_20261118/PR1)，[代码入口与输入](experiments/postcommit_remask_20261118/README.md) |
 | 提交、重复迁移与视觉条件 | [PR2–PR9-M 的工作器与分析](experiments/postcommit_remask_20261118/README.md#pr2pr9-m) |
 | 生成与语义完成边界 | [BC0 代码与复用输入](experiments/postcommit_remask_20261118/README.md#bc0)，[后续观察基线](experiments/postcommit_remask_20261118/BC0/bc0_followup_baselines.md) |
+| 无缓存阈值解码与重复分析 | [原生采集与检测](experiments/postcommit_remask_20261118/DVLM-Repetition)、[COCO500](reports/EXP24)、[Virtual 回放](reports/EXP25-B)、[LLaVA-Bench](reports/EXP33) |
+| 视觉依赖与持续干预 | [时序](reports/EXP34-A)、[逐 Head 读出](reports/EXP34-B)、[单轮引导](reports/EXP35)、[持续引导](reports/EXP36) |
 | 文本模型与对照 | [文本复现实验与预算对照](experiments/our_study)，[文本模型适配器](text_models)，[配置](configs/our_study) |
 | 共用模型代码 | [LLaDA-V 推理运行时](runtime/lladav/train)，[两种相邻重复约束的补丁](runtime/patches) |
 

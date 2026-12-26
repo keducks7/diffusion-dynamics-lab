@@ -1,0 +1,8 @@
+{
+  "scope": "Three previously frozen development states, no new model generation outside the original active-window continuation",
+  "ablation": "One or two of the three V0 semantic units. Each pair is a leave-one-component-out contrast against the archived full arm. Reuse the first unit from V0. Add a supplemental oracle entity for the 405444 grid, whose original three units contain no entity.",
+  "matched_controls": "Use original already expressed tokens at the exact coordinates of each new nested arm. Full wrong-color arms preserve coordinates, count and all non-color components. Same-score or independently verified grammatical controls are unavailable; cross-component comparisons change positions as well as meaning.",
+  "auto": "Freeze before reading V1 generation. Read raw EXP16 observed-question outputs and visible text, use three deterministic structural patterns and templates. Deduplicate surface-normalized extracts, reject unsupported tokenizer alignment or budget automatically, and review the emitted candidate only after freezing. Oracle sentences, QA review labels, and prior effectiveness do not enter coordinate construction.",
+  "auto_decoding": "Hard only, absolute target offsets from the original target span and template token offsets, no soft or new QA. Use matched old tokens at exactly the same auto coordinates. A blank answer without a parse is missing, not a failed GPU continuation.",
+  "decision_rule": "Expansion requires a reproducible autonomous rule with valid local edits on more than one development image. Full-text intervention requires stable single-span repairs and evidence about repetition migration. Report coverage before quality."
+}

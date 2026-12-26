@@ -1,0 +1,13 @@
+{
+  "experiment": "EXP28",
+  "L": 256,
+  "B": 32,
+  "S_ceiling": 256,
+  "temperature": 0,
+  "model": "pinned LLaDA-V and SigLIP2, EXP24",
+  "prompt_and_EOT": "native unchanged",
+  "temporary_gpu": true,
+  "threshold": 0.9,
+  "actual_budget": "same image native NFE",
+  "combo_policy": "prefer completed quality-preserving reduction; otherwise compare the best completed lexical reduction by independent figure count and extra Forward, as diagnostic only. Freeze one arm; no tuning."
+}

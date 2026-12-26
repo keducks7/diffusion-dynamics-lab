@@ -1,0 +1,9 @@
+{
+  "scope": "five previously reviewed development images, one archived A3 frame per image; no held-out execution",
+  "schedule": "L256/B32/S256, threshold=.90, same active block, suffix visibility and EOT; one shared trigger Forward per image; only native continuation afterwards",
+  "shared_draws": "B/F keep native confidence-based commitment. F-single serves as the original unconditioned sampling arm; F-joint is the equal K candidate-budget continuation control for D. B and C receive the same conditional non-native draw from native Top-5 to isolate submission; report B as an additional mechanism control.",
+  "joint": "at least two contiguous risk positions inside the frozen planned write; choose the first adjacent pair. Sample each native position from Top-5 given the shared original context and submit simultaneously. This is factorized sampling followed by joint commitment.",
+  "normal": "same active block and native plan; matched in count and contiguity; max .10 baseline confidence difference; if infeasible no replacement",
+  "budget": "three seeds per eligible sampling arm, one shared trigger per image, identical original maximum schedule; measured actual NFE separately and only exact-NFE matches described as actual equal-cost",
+  "validation_gate": "no independent test until measured complete meaningful semantic deduplication with native facts retained"
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "EXP15 visual semantic reconstruction; development only",
+  "configuration": {"model":"LLaDA-V","L":256,"B":32,"S":256,"threshold":0.90,"temperature":0,"seed":0},
+  "selection": "Three EXP12 fully QA-qualified states previously having D-span full continuation and fixed recorded image/state hashes, from two food images and one office image; use the complete D sentence on each. No parameter tuning or independent test.",
+  "candidate_budget": "Same threshold decoder and L256/B32/S256 for A-D. Request at most three facts in text. Preserve excess facts and prompt echo for auditing rather than discarding them.",
+  "memory_boundary": "Only verified complete archived clauses fully committed at the intervention frame. The D target span is omitted from the memory. Extraction assigns possible entity and predicate fields conservatively, retaining source token coordinates; it does not verify truth.",
+  "reconstruction": "C0 reuses original input; C1-C6 use a shared prompt template with different allowed conditions and separately recomputed visual/text embeddings. Keep generation-relative output coordinates and original block permissions. Prompt lengths and the resulting absolute-offset changes are logged.",
+  "candidate_review": "Mark visual support, novelty, relevance, plausibility within the D sentence token budget, and format echo. Candidate factual labels require inspection against the original image and visible clauses. Oracle is isolated to C5 and never forced into the token buffer.",
+  "gate": "C requires measured B completion and a frozen candidate review. If no eligible autonomous candidate for a state, mark C3/C4 not run, while C0/C1/C2/C5/C6 may test Oracle condition injection on the same legal state. No contrastive guidance, independent test, or EXP15-D without genuinely successful quality outcomes."
+}

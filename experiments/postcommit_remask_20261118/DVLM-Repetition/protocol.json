@@ -1,0 +1,76 @@
+{
+  "experiment": "dVLM Repetition",
+  "temperature": 0,
+  "seed": 0,
+  "batch_size": 1,
+  "feature_cache": false,
+  "t2m": false,
+  "visibility": "native full window",
+  "threshold": "absolute native top-1 probability; all passing legal masks; highest probability, lowest index on empty-set fallback",
+  "matrix": {
+    "full_top1": [
+      256,
+      256,
+      256,
+      null
+    ],
+    "block32_threshold_090": [
+      256,
+      32,
+      null,
+      0.9
+    ],
+    "block32_top1": [
+      256,
+      32,
+      256,
+      null
+    ],
+    "full_fixed_s128": [
+      256,
+      256,
+      128,
+      null
+    ]
+  },
+  "resource": {
+    "minimum_free_mib": 32000,
+    "stable_seconds": 60,
+    "abort_below_mib": 4096
+  },
+  "attention_layers_zero_based": [
+    8,
+    16,
+    24,
+    31
+  ],
+  "visual_mass_minimum": 1e-08,
+  "matching": {
+    "position_max": 16,
+    "local_mask_ratio_max": 0.25,
+    "local_window_radius": 8
+  },
+  "detection": {
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "fixed_recall": 0.8,
+    "max_folds": 5
+  },
+  "gates": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "BLOCKED",
+    "D": "BLOCKED",
+    "E": "BLOCKED",
+    "F": "BLOCKED"
+  },
+  "main_cohort": {
+    "images": 100,
+    "selection_seed": 20261209,
+    "exclude": "historical development image IDs",
+    "separate_groups": true
+  }
+}

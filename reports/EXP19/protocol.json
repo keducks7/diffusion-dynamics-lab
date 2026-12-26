@@ -1,0 +1,12 @@
+{
+  "image_arms": ["real", "target", "control", "occlusion"],
+  "enhancement": {"contrast_gain": 0.30, "unsharp_gain": 1.00, "gaussian_radius_px": 2, "feather_inward_px": 8},
+  "occlusion": "Hard fill with the rounded per-channel mean of the original pixels outside the target rectangle.",
+  "coordinates": "Original JPEG RGB, half-open [x0,y0,x1,y1]. Target and matched control have equal dimensions and disjoint support.",
+  "gate": {"minimum_independent_images": 3, "minimum_mean_margin_advantage_nats": 0.10,
+            "minimum_oracle_logp_advantage_nats": 0.10, "maximum_enhanced_probe_rank": 10,
+            "minimum_top1_rank_gain": 1,
+            "rule": "Mean oracle-minus-old logp margin over frozen unequal-ID core positions must increase by >=0.10 nat both vs real and vs matched control. At least one core token must gain >=0.10 nat and improve rank by >=1 versus both conditions, reaching real enhanced rank <=10. Require at least 3 independent qualified images among all seven. If passed, run C only on qualified states, with all four image conditions and identical Oracle anchor pairs, reusing exact real-image continuations."},
+  "use_oracle": "Coordinates and distinct historical probe IDs are fixed by the known visual fact and oracle layout. They are only diagnostic for probe and never injected into image-only reconstruction arms.",
+  "budget": "Original active-block budget, temperature 0, threshold .90 and L256/B32/S256."
+}

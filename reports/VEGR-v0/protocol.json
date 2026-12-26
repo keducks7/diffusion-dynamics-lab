@@ -1,0 +1,14 @@
+{
+  "scope": "Three frozen EXP12/EXP16 development cases only",
+  "original_configuration": "LLaDA-V, L256/B32/S256, threshold 0.90, temperature 0, original prefill",
+  "A": "Reuse EXP15 C0",
+  "B": "Reuse EXP15 C5 global Oracle semantic prompt; position shifts logged by source",
+  "C": "First semantic unit only, hard-write two tokens after whole valid span is masked",
+  "D": "All frozen semantic units, hard-write 4/5/8 tokens; no complete Oracle sentence injection",
+  "E": "All frozen semantic positions, plus 4 nat on the specific Oracle token in the first two continuation forwards. Recompute true guided softmax for native threshold/fallback, then release and use original logits.",
+  "F": "Same target coordinates and count using aligned old native tokens, separately matched for C, D and E. These controls match count and schedule, but the native fragments are not matched to Oracle in syntax or model confidence.",
+  "G": "Reuse exact-grid EXP16 F direct edit, all positions outside the span unchanged",
+  "anchor_types": "Frozen phrases distinguish entity, attribute and relation where present. No separate action anchor: the three sentences express appearance or location; looks is used only inside a color predicate.",
+  "quality": "Manual image and whole-text audit. Assess target fact, independent factual content beyond forced tokens, repeated fact recovery, visible errors, context, outside-target hits and completeness. Local success may coexist with residual repetition.",
+  "cost": "Real continuation Forward, prefill once per image, latency and peak reserved memory. History is reused, not retimed. Log only planned/proposed top and named logit slices, not the full vocabulary per step."
+}

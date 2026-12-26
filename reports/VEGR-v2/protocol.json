@@ -1,0 +1,9 @@
+{
+  "qa_seed": 26026,
+  "sampling": "temperature 0, original threshold .90 and active block limits",
+  "extraction": "In output order, first complete, short, declarative answer sentence with an explicit grounded noun phrase and a visible attribute, action or spatial relation. Reject uncertainty and reported speech, pronoun subjects, generic scene phrases, multiple independent clauses, and normalized duplicates of visible clauses. Select only one sentence. Validate factual support, visible-context novelty, and task relevance independently from selection. Failed verification does not authorize a fallback answer.",
+  "layout": "Tokenize the selected sentence with the target boundary whitespace. Reject overflow and local round-trip failure. Left-align at the original D span start. Single arm uses the final content word of the relation/object phrase, with the predicate as fallback. Joint arm adds the first substantive subject word and a semantic cue from the predicate. Each component is one full word including its subword IDs. No full-sentence injection. Control G uses original context IDs at the exact E positions. Wrong-attribute arm uses a deterministic color substitution only when the complete anchor coordinates and counts remain identical.",
+  "oracle": "Only existing same-grid human witnesses. Use the same component extraction and layout. Keep separate from all automatic candidate selection.",
+  "condition": "B uses original prompt plus exactly the automatic QA fact, re-prefilled. Output indices are preserved, absolute embedding offset may differ and must be reported.",
+  "quality": "Compare original and every branch against the real image. Distinguish target facts that are wholly forced, autonomously completed, or produced outside the target. No exact-string-only semantic judgments. Separate raw candidate construction from verified eligibility. No multi-span run without replicated strict successes and full-text net reduction."
+}

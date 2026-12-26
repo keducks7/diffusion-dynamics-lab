@@ -1,0 +1,29 @@
+{
+  "experiment": "EXP25-C",
+  "L": 256,
+  "B": 32,
+  "S_ceiling": 256,
+  "temperature": 0,
+  "model": "pinned LLaDA-V and SigLIP2, EXP24",
+  "prompt_and_EOT": "native unchanged",
+  "gpu_forward": 0,
+  "roles": [
+    "first_R3_copy",
+    "later_R3_copy",
+    "pure_semantic_sentence_container",
+    "ordinary_unrepeated_sentence"
+  ],
+  "anchor_offsets": [
+    -8,
+    -4,
+    -2,
+    -1,
+    0
+  ],
+  "thresholds": [
+    0.9,
+    0.8
+  ],
+  "new_margin": "MISSING",
+  "archived_margin": "same-state sparse older probe"
+}

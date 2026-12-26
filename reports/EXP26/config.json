@@ -1,0 +1,21 @@
+{
+  "experiment": "EXP26",
+  "L": 256,
+  "B": 32,
+  "S_ceiling": 256,
+  "temperature": 0,
+  "model": "pinned LLaDA-V and SigLIP2, EXP24",
+  "prompt_and_EOT": "native unchanged",
+  "temporary_gpu": true,
+  "threshold": 0.9,
+  "layers": [
+    8,
+    16,
+    24,
+    31
+  ],
+  "visual_grid_to_pixels": "local raster cell centers verified against native Key and newline layout",
+  "gpu_language_forward": 38,
+  "additional_visual_prefills": 4,
+  "spatial_followup_prefills": 2
+}

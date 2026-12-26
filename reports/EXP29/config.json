@@ -1,0 +1,22 @@
+{
+  "model": "EXP24 pinned LLaDA-V and its native SigLIP2",
+  "dataset": "same frozen COCO500",
+  "L": 256,
+  "B": 32,
+  "S_nominal_max": 256,
+  "threshold": 0.9,
+  "temperature": 0,
+  "attention_layers_zero_based": [16, 24, 31],
+  "observational_layers_zero_based": [8, 16, 24, 31],
+  "visual_bias": 1.0,
+  "reference_and_control_bias": -1.0,
+  "maximum_guided_active_forwards": 2,
+  "smoke_B_images": 2,
+  "frozen_B_images": 10,
+  "frozen_C_images": 3,
+  "coverage_source": "The immediately preceding native input, using prior committed content queries only",
+  "coverage_rule": "Average visual conditional weights; boost by 1 - min(1, coverage / q95)",
+  "coverage_shuffle_seed": 293001,
+  "No_prompt_EOT_training_changes": true,
+  "EXP30_gate": "At least one actual completed, image-reviewed strict quality-preserving removal or replacement under EXP29 intervention"
+}
